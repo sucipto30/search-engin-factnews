@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hasil pencarian berita untuk {{ query }} — IndoNews BM25 Search Engine">
+    <title>{{ query }} -Berita Fakta</title>
+    <link rel="icon" type="image/png" sizes="1000x1000"href="{{ url_for('static', filename='images/beritahoax.png') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="result-page">
+
+    <!-- Sticky Nav -->
+    <header class="glass-nav">
+        <div class="nav-content">
+            <a href="/" class="brand-small">
+                <img src="{{ url_for('static', filename='images/beritahoax.png') }}" alt="IndoNews Logo" class="brand-logo-sm">
+                <h2>Berita<span>Fakta</span></h2>
+            </a>
+            <form action="/search" method="GET" class="search-form-small">
+                <input type="text" name="q" value="{{ query }}" required autocomplete="off" placeholder="Cari berita...">
+                <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </form>
+        </div>
+    </header>
+
+    <main>
+        <!-- Results Header -->
+        <div class="results-header">
+            <div class="stats">
+                <i class="fa-solid fa-circle-check"></i>
+                Menemukan <strong>&nbsp;{{ count }}&nbsp;</strong> hasil untuk
+                <span class="highlight">"{{ query }}"</span>
+            </div>
+            <div class="sort-label">
+                <i class="fa-solid fa-arrow-down-wide-short"></i> Diurutkan: Relevansi
+            </div>
+        </div>
+
+        <!-- Results Grid -->
+        <div class="results-grid">
+            {% for res in results %}
+            <div class="result-card" data-score="{{ res.score }}" data-index="{{ loop.index }}">
+
+                <!-- Rank Badge -->
+                <div class="rank-badge">#{{ loop.index }}</div>
+
+                <!-- Card Header -->
+                <div class="card-header">
+                    <span class="source-tag">
+                        <i class="fa-solid fa-building"></i> {{ res.source }}
+                    </span>
+                    <span class="time-tag">
+                        <i class="fa-regular fa-clock"></i> {{ res.timestamp }}
+                    </span>
+                </div>
+
+                <!-- Title -->
+                <h3><a href="{{ res.url }}" target="_blank" rel="noopener">{{ res.title }}</a></h3>
+
+                <!-- Author -->
+                <p class="author">
+                    <i class="fa-solid fa-pen-nib"></i> {{ res.author }}
+                </p>
+
+                <!-- Content Excerpt -->
+                <p class="content">{{ res.content }}</p>
+
+                <!-- Card Footer: Score Bar + Read More -->
+                <div class="card-footer">
+                    <div class="score-section">
+                        <div class="score-label">
+                            <span class="score-title">
+                                <i class="fa-solid fa-bullseye"></i> BM25 Relevance Score
+                            </span>
+                            <span class="score-value">{{ res.score }}</span>
+                        </div>
+                        <div class="score-bar-bg">
+                            <div class="score-bar-fill" data-score="{{ res.score }}"></div>
+                        </div>
+                    </div>
+                    <a href="{{ res.url }}" target="_blank" rel="noopener" class="read-more">
+                        Baca Lengkap <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            {% else %}
+            <div class="no-result">
+                <span class="icon">🔍</span>
+                <h3>Berita tidak ditemukan</h3>
+                <p>Coba kata kunci lain atau periksa ejaan Anda.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <span>BeritaFakta</span> — BM25 Search Engine &nbsp;|&nbsp; Sucipto Budiono &nbsp;|&nbsp; NIM: <span>240411100049</span>
+    </footer>
+
+    <script>
+        // Pass query keyword to JS for highlight
+        const SEARCH_QUERY = "{{ query }}";
+    </script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

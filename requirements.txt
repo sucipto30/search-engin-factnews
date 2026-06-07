@@ -1,0 +1,6 @@
+Flask
+pandas
+numpy
+rank-bm25
+nltk
+openpyxl

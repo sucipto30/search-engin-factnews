@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="IndoNews — Mesin pencari berita Indonesia bertenaga algoritma BM25. Temukan artikel relevan dari ribuan berita.">
+    <title>Berita Fakta - By Sucipto Budiono</title>
+    <link rel="icon" type="image/png" sizes="48×48 px"href="{{ url_for('static', filename='images/beritahoax.png') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="home-page">
+
+    <!-- Aurora Background -->
+    <div class="aurora">
+        <div class="aurora-blob"></div>
+        <div class="aurora-blob"></div>
+        <div class="aurora-blob"></div>
+    </div>
+
+    <!-- Main Glass Container -->
+    <div class="glass-container">
+        <!-- Brand -->
+        <div class="brand">
+            <img src="{{ url_for('static', filename='images/beritahoax.png') }}" alt="IndoNews Logo" class="brand-logo">
+            <h1>Berita<span>Fakta</span></h1>
+        </div>
+
+        <!-- Typewriter Subtitle -->
+        <p class="subtitle" id="typewriter"><span class="cursor-blink"></span></p>
+
+        <!-- Search Form -->
+        <form action="/search" method="GET" class="search-form" id="searchForm">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input
+                type="text"
+                name="q"
+                id="searchInput"
+                placeholder="Cari topik hangat hari ini..."
+                required
+                autofocus
+                autocomplete="off"
+            >
+            <button type="submit" id="searchBtn">
+                <i class="fa-solid fa-magnifying-glass"></i>&nbsp; Cari
+            </button>
+        </form>
+
+        <!-- Suggested Keywords -->
+        <div class="suggestions">
+            <span class="suggestions-label"><i class="fa-solid fa-fire" style="color:#f97316;margin-right:4px;"></i>Trending:</span>
+            <a href="/search?q=pemilu" class="suggestion-chip">Pemilu</a>
+            <a href="/search?q=ekonomi" class="suggestion-chip">Ekonomi</a>
+            <a href="/search?q=teknologi" class="suggestion-chip">Teknologi</a>
+            <a href="/search?q=pendidikan" class="suggestion-chip">Pendidikan</a>
+            <a href="/search?q=kesehatan" class="suggestion-chip">Kesehatan</a>
+        </div>
+
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
